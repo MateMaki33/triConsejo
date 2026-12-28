@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const psiquiatrico: Motivo[] = [
+export const psiquiatrico: MotivoLocal[] = [
   {
     id: 'ansiedad', sistema: 'psiquiatrico', label: 'Ansiedad o ataque de pánico', buscar: 'nervios crisis ansiedad panico hiperventila hormigueo',
     clave: 'Es un diagnóstico de descarte: primer episodio, mayor de 40 o síntomas con el esfuerzo obligan a pensar en causa orgánica.',

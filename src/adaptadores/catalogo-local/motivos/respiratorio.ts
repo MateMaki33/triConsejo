@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const respiratorio: Motivo[] = [
+export const respiratorio: MotivoLocal[] = [
   {
     id: 'disnea', sistema: 'respiratorio', label: 'Falta de aire', buscar: 'disnea ahogo asfixia no respira bien fatiga',
     clave: 'Escúchale hablar: no terminar la frase es signo de gravedad.',

@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const toxicos: Motivo[] = [
+export const toxicos: MotivoLocal[] = [
   {
     id: 'intoxicacion', sistema: 'toxicos', label: 'Intoxicación o ingesta', buscar: 'veneno pastillas sobredosis lejia monoxido alcohol drogas toxico pila boton toxicologia',
     clave: 'Toxicología 24 h: 91 562 04 20. No provocar el vómito. Estar bien al principio no descarta gravedad (paracetamol).',

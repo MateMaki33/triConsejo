@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const urogenital: Motivo[] = [
+export const urogenital: MotivoLocal[] = [
   {
     id: 'itu', sistema: 'urogenital', label: 'Molestias al orinar', buscar: 'cistitis infeccion orina itu escozor disuria sangre orina pielonefritis',
     clave: 'Fiebre, tiritona o dolor en el costado: ya no es cistitis.',

@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const piel: Motivo[] = [
+export const piel: MotivoLocal[] = [
   {
     id: 'alergia', sistema: 'piel', label: 'Reacción alérgica o urticaria', buscar: 'ronchas habones anafilaxia picor hinchazon labios alergia epinefrina adrenalina',
     clave: 'Piel más respiración, circulación o vómitos es anafilaxia: adrenalina ya. También puede cursar sin ronchas.',

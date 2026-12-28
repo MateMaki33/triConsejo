@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const cardio: Motivo[] = [
+export const cardio: MotivoLocal[] = [
   {
     id: 'dolor-toracico', sistema: 'cardio', label: 'Dolor torácico', buscar: 'dolor pecho opresion angina infarto brazo mandibula',
     clave: 'Dolor en el pecho ahora, con o sin cortejo: síndrome coronario hasta demostrar lo contrario.',

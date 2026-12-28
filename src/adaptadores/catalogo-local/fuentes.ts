@@ -4,7 +4,7 @@ import type { Fuente } from '../../dominio/motivo';
 const nhs = (t: string, ruta: string) => ({ titulo: `NHS · ${t}`, url: `https://www.nhs.uk/${ruta}/` });
 const nice = (c: string, t: string) => ({ titulo: `NICE ${c.toUpperCase()} · ${t}`, url: `https://www.nice.org.uk/guidance/${c}` });
 
-export const FUENTES: Record<string, Fuente> = {
+export const FUENTES = {
   // Guías
   esc: { titulo: 'ESC 2018 · Síncope', url: 'https://doi.org/10.1093/eurheartj/ehy037' },
   cg109: nice('cg109', 'Pérdida transitoria de conciencia'),
@@ -76,4 +76,6 @@ export const FUENTES: Record<string, Fuente> = {
   calor: nhs('Agotamiento y golpe de calor', 'conditions/heat-exhaustion-heatstroke'),
   panico: nhs('Trastorno de pánico', 'mental-health/conditions/panic-disorder'),
   suicidio: nhs('Ayuda ante ideas suicidas', 'mental-health/feelings-symptoms-behaviours/behaviours/help-for-suicidal-thoughts'),
-};
+} satisfies Record<string, Fuente>;
+
+export type FuenteId = keyof typeof FUENTES;

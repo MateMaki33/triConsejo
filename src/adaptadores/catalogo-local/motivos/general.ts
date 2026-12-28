@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const general: Motivo[] = [
+export const general: MotivoLocal[] = [
   {
     id: 'fiebre-adulto', sistema: 'general', label: 'Fiebre en adultos', buscar: 'temperatura calentura tiritona escalofrios sepsis infeccion',
     clave: 'Importa más el aspecto que el termómetro. En el anciano, la sepsis puede no dar fiebre.',

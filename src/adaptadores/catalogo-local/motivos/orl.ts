@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const orl: Motivo[] = [
+export const orl: MotivoLocal[] = [
   {
     id: 'dolor-garganta', sistema: 'orl', label: 'Dolor de garganta', buscar: 'odinofagia amigdalitis anginas faringitis placas tragar',
     clave: 'Babeo, voz de patata caliente o no abre la boca: vía aérea en riesgo.',

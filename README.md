@@ -130,6 +130,10 @@ Ten en cuenta:
 - **No repitas un texto** dentro de la misma lista: se usa como clave de Vue.
 - El tipo completo está en `src/dominio/motivo.ts`.
 
+### Eliminar un motivo
+
+Borra su objeto de `motivos/<sistema>.ts` y, si estaba destacado, quita su `id` de `frecuentes`. Desaparece del índice, de su sistema y del buscador. Los enlaces antiguos a su `id` llevan a la pantalla inicial.
+
 ### Cómo busca
 
 Ignora tildes y mayúsculas, y compara desde el principio de cada palabra: «vom» encuentra «vómitos», «mitos» no. Si se escriben varias palabras, tienen que aparecer todas.
@@ -146,7 +150,7 @@ ng232: nice('ng232', 'Traumatismo craneal'),
 otra: { titulo: 'Organismo · Tema', url: 'https://…' },
 ```
 
-> TypeScript no detecta una clave mal escrita en `fuentes`: el build pasa, pero la ficha falla al abrirse.
+Si un motivo cita una clave que no existe, el editor lo marca y `npm run build` falla.
 
 Al revisar las fuentes, actualiza también la fecha de consulta del comentario de ese fichero.
 
@@ -163,7 +167,7 @@ La lista `frecuentes` de `index.ts` contiene los `id` de los motivos, en el orde
    - `piezas` son las mallas que se iluminan.
    - `camara` es su encuadre.
    - `ancla` es el punto `[x, y, z]` del cuerpo al que apunta la etiqueta, y `lado` la columna en que se coloca (`izq` o `der`).
-3. Crea `motivos/<sistema>.ts` exportando un `Motivo[]`.
+3. Crea `motivos/<sistema>.ts` exportando un `MotivoLocal[]`, como los demás.
 4. Impórtalo y añádelo a la lista de `motivos/index.ts`.
 
 El orden de `sistemas.ts` es el de los botones y el índice.
@@ -211,7 +215,7 @@ Implementa `CatalogoConsejos` o `CrearVisor` (en `src/puertos/`) y cambia el `pr
 
 No hay tests ni linter. Antes de subir un cambio:
 
-1. Ejecuta `npm run build`: detecta campos que faltan y sistemas o piezas que no existen.
+1. Ejecuta `npm run build`: detecta campos que faltan y sistemas, piezas o fuentes que no existen.
 2. Abre la ficha modificada (`#id-del-motivo`) y comprueba que carga y que los enlaces de las fuentes funcionan.
 3. Búscala con las palabras que usaría quien llama.
 4. Mírala también en ancho de móvil; la disposición cambia por debajo de 1000 px.

@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const musculo: Motivo[] = [
+export const musculo: MotivoLocal[] = [
   {
     id: 'lumbalgia', sistema: 'musculo', label: 'Dolor de espalda', buscar: 'lumbago lumbalgia ciatica cervical contractura',
     clave: 'Esfínteres, silla de montar o debilidad en piernas: cola de caballo. Mayor de 60 con dolor brusco: aorta.',

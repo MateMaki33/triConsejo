@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const neuro: Motivo[] = [
+export const neuro: MotivoLocal[] = [
   {
     id: 'cefalea', sistema: 'neuro', label: 'Cefalea', buscar: 'dolor de cabeza migraña jaqueca',
     clave: '¿Empezó de golpe, como un trallazo, y al máximo en menos de 5 minutos? Es hemorragia subaracnoidea hasta demostrar lo contrario.',

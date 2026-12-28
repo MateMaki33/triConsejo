@@ -1,6 +1,6 @@
-import type { Motivo } from '../../../dominio/motivo';
+import type { MotivoLocal } from '../MotivoLocal';
 
-export const digestivo: Motivo[] = [
+export const digestivo: MotivoLocal[] = [
   {
     id: 'vomitos', sistema: 'digestivo', label: 'Náuseas y vómitos', buscar: 'devolver arcadas nausea vomita mareo estomago',
     clave: 'Vómitos sin diarrea no es gastroenteritis hasta que descartes lo demás.',
