@@ -21,7 +21,7 @@ export const psiquiatrico: MotivoLocal[] = [
     consejo: ['Quedarse en un sitio tranquilo, sentado y acompañado.', 'Respirar conmigo: coger aire 4 segundos, soltarlo en 6, durante unos minutos.', 'Recordarle que es muy desagradable, pero que va a pasar.', 'Fijarse en lo de alrededor: nombrar 5 cosas que ve.', 'Su medicación de rescate, solo si la tiene pautada.', 'Pedir cita con su médico si se repite.'],
     evitar: ['Respirar en una bolsa.', 'Café, alcohol y otras drogas.', 'Decirle que «no es nada».'],
     rellamar: ['Dolor en el pecho o desmayo', 'No cede o es distinto a otras veces', 'Ideas de hacerse daño: 024 o 112'],
-    fuentes: ['panico', 'torax', 'l024'],
+    fuentes: ['panico', 'seupAnsiedad', 'fecEmergencia', 'l024'],
   },
   {
     id: 'suicidio', sistema: 'psiquiatrico', label: 'Ideas de suicidio o autolesión', buscar: 'suicida quiere morir autolitico depresion 024 cortes',
@@ -40,6 +40,6 @@ export const psiquiatrico: MotivoLocal[] = [
     consejo: ['Escuchar sin juzgar; hablar claro y despacio; validar que haya llamado.', 'Confirmar la dirección pronto y mantener la línea.', 'Que alguien de confianza se quede con esa persona.', 'Alejar medicación, armas u otros medios.', 'Línea 024: gratuita, confidencial, 24 h, también para familiares.', 'Acordar un paso concreto para hoy y otro para mañana.'],
     evitar: ['Prometer que guardarás el secreto.', 'Retar, culpabilizar o quitar importancia.', 'Dejarle solo si hay plan.', 'Alcohol y otras drogas.'],
     rellamar: ['Si la idea vuelve con fuerza o aparece un plan: 112', 'Para hablar en cualquier momento: 024'],
-    fuentes: ['l024', 'suicidio'],
+    fuentes: ['l024', 'seupSuicida', 'erc'],
   },
 ];

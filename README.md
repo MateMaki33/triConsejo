@@ -74,6 +74,8 @@ Todo está en `src/adaptadores/catalogo-local/`:
 | Cambiar los destacados de «Lo que más entra» | `index.ts`, lista `frecuentes` |
 | Cambiar nombre, rótulo o cámara de un sistema | `sistemas.ts` |
 
+> No indica qué medicación tomar, ni nombres ni dosis: como mucho recuerda que lo que la persona usa habitualmente puede aliviar, que siga lo que ya tenga pautado para una urgencia, y qué debe evitar.
+>
 > Es contenido sanitario: contrasta cada cambio con una fuente, cítala en la ficha y pide que lo revise un profesional.
 
 ### Corregir un consejo
@@ -103,7 +105,7 @@ Agrega un objeto a la lista de `motivos/<sistema>.ts`. Aparecerá en su sistema 
   consejo: ['Qué hacer.'],
   evitar: ['Qué no hacer.'],
   rellamar: ['Cuándo volver a llamar'],
-  fuentes: ['abdomen'],
+  fuentes: ['seupAbdomen'],
 },
 ```
 
@@ -144,11 +146,11 @@ Los resultados se ordenan según dónde coincida cada palabra: `label` (6 puntos
 
 ### Añadir una fuente
 
-Agrega una entrada en `fuentes.ts` y usa su clave en el campo `fuentes` del motivo. Cada una lleva también los datos de su referencia Vancouver: el título original y la fecha de actualización que indica la propia página. Hay atajos para NHS, NICE, SEUP y CDC:
+Agrega una entrada en `fuentes.ts` y usa su clave en el campo `fuentes` del motivo. Cada una lleva también los datos de su referencia Vancouver: el título original y la fecha de actualización que indica la propia página. Hay atajos para las hojas y los protocolos de la SEUP (`seup` y `seupProtocolo`). El orden de preferencia es: sociedades científicas españolas, ERC y AHA para emergencias, y sociedades internacionales cuando no haya una española:
 
 ```ts
-tos: nhs('Tos', 'symptoms/cough', 'Cough', '8 dic 2023'),
-ng232: nice('ng232', 'Traumatismo craneal', 'Head injury: assessment and early management', '2023'),
+seupFiebre: seup('Fiebre', '2025/05/15_Fiebre', '2025'),
+seupSepsis: seupProtocolo('Sepsis', '2024/04/12_Sepsis_4ed', '2024', 'Autores'),
 otra: { titulo: 'Organismo · Tema', url: 'https://…', cita: web('Autor', 'Título original', 'Ciudad: Editorial', '3 mar 2025') },
 ```
 

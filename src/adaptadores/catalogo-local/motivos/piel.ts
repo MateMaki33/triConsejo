@@ -3,7 +3,7 @@ import type { MotivoLocal } from '../MotivoLocal';
 export const piel: MotivoLocal[] = [
   {
     id: 'alergia', sistema: 'piel', label: 'Reacción alérgica o urticaria', buscar: 'ronchas habones anafilaxia picor hinchazon labios alergia epinefrina adrenalina',
-    clave: 'Piel más respiración, circulación o vómitos es anafilaxia: adrenalina ya. También puede cursar sin ronchas.',
+    clave: 'Piel más respiración, circulación o vómitos es anafilaxia: emergencia, aunque mejore. También puede cursar sin ronchas.',
     foco: ['piel', 'resp_via'], camara: { y: 1.3, alto: 0.95, giro: 24 },
     rojo: ['Hinchazón de labios, lengua o garganta', 'Falta de aire, pitos, ronquera o dificultad para tragar', 'Mareo, síncope, palidez o confusión', 'Vómitos o dolor abdominal tras el alérgeno', 'Niño flácido o que no responde bien', 'Anafilaxia previa por lo mismo, aunque empiece leve'],
     amarillo: ['Ronchas que se extienden con rapidez', 'Hinchazón de cara sin afectar a la respiración', 'Fiebre, ampollas, piel que se despega o llagas en boca', 'Manchas que no desaparecen al presionar', 'Ya se ha puesto adrenalina (aunque haya mejorado)'],
@@ -15,10 +15,10 @@ export const piel: MotivoLocal[] = [
     ],
     preguntas: ['¿Qué tomó, comió o le picó? ¿Hace cuánto?', '¿Respira, traga y habla bien?', '¿Se marea?', '¿Tiene autoinyector? ¿Se lo ha puesto?', '¿Le ha pasado antes?'],
     riesgo: ['Asma', 'Anafilaxia previa', 'IECA o betabloqueante', 'Embarazo'],
-    consejo: ['Anafilaxia: autoinyector en la cara externa del muslo, a través de la ropa si hace falta. Repetir a los 5 min si no mejora y tiene otro.', 'Tumbado con las piernas en alto; sentado si le cuesta respirar; de lado izquierdo si está embarazada.', 'Solo ronchas y picor: antihistamínico que ya haya tolerado, compresas frías y ropa suelta.', 'Apuntar el posible desencadenante y evitarlo hasta la consulta.'],
-    evitar: ['Que se levante o camine si hay anafilaxia, aunque mejore.', 'Confiar en antihistamínico o corticoide en lugar de adrenalina.', 'Conducir tras un antihistamínico que dé sueño.'],
+    consejo: ['Anafilaxia: si tiene autoinyector pautado, usarlo ya, como le enseñaron.', 'Tumbado con las piernas en alto; sentado si le cuesta respirar; de lado izquierdo si está embarazada.', 'Solo ronchas y picor: compresas frías y ropa suelta.', 'Apuntar el posible desencadenante y evitarlo hasta la consulta.'],
+    evitar: ['Que se levante o camine si hay anafilaxia, aunque mejore.', 'Retrasar el autoinyector por haber tomado un antihistamínico o un corticoide.'],
     rellamar: ['Le cuesta respirar o tragar, o le cambia la voz', 'Hinchazón de labios o lengua', 'Mareo o vómitos', 'Más de 2 días o fiebre'],
-    fuentes: ['anafilaxia', 'urticaria'],
+    fuentes: ['galaxia', 'erc', 'seupUrticaria'],
   },
   {
     id: 'herida', sistema: 'piel', label: 'Herida o corte', buscar: 'corte sangrado puntos sutura cuchillo hemorragia',
@@ -35,10 +35,10 @@ export const piel: MotivoLocal[] = [
     ],
     preguntas: ['¿Dónde, con qué y cuándo?', '¿Ha parado de sangrar?', '¿Mueve y siente más allá del corte?', '¿Última dosis de tétanos?', '¿Anticoagulante?'],
     riesgo: ['Anticoagulado', 'Diabetes', 'Inmunodeprimido', 'Prótesis valvular'],
-    consejo: ['Presión firme con un paño limpio 10 min sin mirar; si traspasa, poner otro encima.', 'Elevar la extremidad.', 'Cuando pare: lavar con agua y jabón, secar y cubrir.', 'Si hay que suturar, mejor en las primeras 6 horas.', 'Amputación: pieza envuelta en gasa húmeda, dentro de una bolsa, y la bolsa sobre hielo.'],
+    consejo: ['Presión firme con un paño limpio 10 min sin mirar; si traspasa, poner otro encima.', 'Elevar la extremidad.', 'Cuando pare: lavar con agua y jabón, secar y cubrir.', 'Si parece que necesita puntos, o es una mordedura, que la valoren cuanto antes.', 'Amputación: pieza envuelta en gasa húmeda, dentro de una bolsa, y la bolsa sobre hielo.'],
     evitar: ['Sacar un objeto clavado: presionar a los lados.', 'Alcohol o agua oxigenada dentro de la herida.', 'Hielo directo sobre una pieza amputada.'],
     rellamar: ['Vuelve a sangrar y no cede', 'Enrojecimiento que se extiende, pus o fiebre', 'Dedos fríos o dormidos'],
-    fuentes: ['heridas', 'mordeduras'],
+    fuentes: ['erc', 'aha'],
   },
   {
     id: 'picadura', sistema: 'piel', label: 'Picadura o mordedura', buscar: 'avispa abeja mosquito garrapata perro gato vibora serpiente medusa araña',
@@ -55,10 +55,10 @@ export const piel: MotivoLocal[] = [
     ],
     preguntas: ['¿Qué fue y hace cuánto?', '¿Dónde?', '¿Respira bien? ¿Se marea?', '¿Alergia previa?', '¿Tétanos? ¿Animal localizable y vacunado?'],
     riesgo: ['Alergia previa', 'Inmunodeprimido o sin bazo', 'Diabetes', 'Niño'],
-    consejo: ['Abeja: retirar el aguijón cuanto antes.', 'Lavar con agua y jabón; en mordeduras, varios minutos.', 'Frío en un paño, hasta 20 min, y elevar.', 'Antihistamínico oral si pica.', 'Garrapata: pinzas finas pegadas a la piel, tirar recto y despacio; anotar la fecha.', 'Serpiente: inmóvil, extremidad quieta, sin anillos.'],
-    evitar: ['Torniquete, cortar o succionar.', 'Aceite, calor o alcohol sobre la garrapata.', 'Rascarse.'],
+    consejo: ['Abeja: retirar el aguijón cuanto antes.', 'Lavar con agua y jabón; en mordeduras, varios minutos.', 'Frío en un paño, hasta 20 min, y elevar.', 'Garrapata: pinzas finas pegadas a la piel, tirar recto y despacio; anotar la fecha.', 'Serpiente: inmóvil, extremidad quieta, sin anillos.'],
+    evitar: ['Torniquete, hielo, cortar o succionar en una mordedura de serpiente.', 'Aceite, calor o alcohol sobre la garrapata.', 'Rascarse.'],
     rellamar: ['Falta de aire, mareo o hinchazón de cara', 'Rojo que se extiende o fiebre', 'Mancha en diana o fiebre tras garrapata, hasta un mes después'],
-    fuentes: ['picaduras', 'mordeduras', 'anafilaxia'],
+    fuentes: ['seaicPicaduras', 'aha', 'galaxia'],
   },
   {
     id: 'celulitis', sistema: 'piel', label: 'Piel roja, caliente o con pus', buscar: 'infeccion piel absceso erisipela celulitis forunculo manchas petequias sarpullido exantema',
@@ -79,6 +79,6 @@ export const piel: MotivoLocal[] = [
     consejo: ['Celulitis leve: el tratamiento es antibiótico, pautado por un médico.', 'Marcar el borde con bolígrafo y anotar la hora.', 'Elevar la zona y beber líquidos.', 'Con antibiótico puede empeorar algo las primeras 48 h; acabar la pauta.'],
     evitar: ['Exprimir o pinchar.', 'Medias de compresión hasta que cure.', 'Cremas con corticoide sin diagnóstico.'],
     rellamar: ['Pasa la línea marcada', 'Fiebre, tiritona o confusión', 'Dolor muy intenso o ampollas', 'No mejora en 2-3 días de antibiótico'],
-    fuentes: ['celulitis', 'sepsis', 'meningitis'],
+    fuentes: ['pielBlandas', 'codigoSepsis'],
   },
 ];

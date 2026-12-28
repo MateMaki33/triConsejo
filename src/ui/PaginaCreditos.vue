@@ -50,8 +50,7 @@
     <section>
       <h3>Los textos</h3>
       <p>
-        Redactados a partir de las fuentes de la <a href="#bibliografia">bibliografía</a>. Incluyen información del sector público del Reino Unido
-        (NHS y UKHSA) con licencia <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" v-bind="fuera">Open Government Licence v3.0</a>.
+        Redactados a partir de las fuentes de la <a href="#bibliografia">bibliografía</a>.
         Ninguno de los organismos citados ha revisado ni avala esta aplicación.
       </p>
     </section>

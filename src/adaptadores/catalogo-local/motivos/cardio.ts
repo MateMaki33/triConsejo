@@ -34,7 +34,7 @@ export const cardio: MotivoLocal[] = [
     consejo: ['Reposo absoluto, semisentado, ropa floja.', 'No quedarse solo; teléfono a mano.', 'Tener preparadas la medicación y los informes.', 'Si tiene nitroglicerina pautada, usarla como le indicaron, sentado.'],
     evitar: ['Conducir.', 'Hacer esfuerzos, ducharse o comer.', 'Nitroglicerina si ha tomado fármacos para la erección o está mareado.'],
     rellamar: ['Pierde el conocimiento', 'El dolor aumenta o vuelve', 'Aparece falta de aire'],
-    fuentes: ['torax', 'disnea', 'hemoptisis'],
+    fuentes: ['erc', 'aha', 'fecUrgencias', 'fecEmergencia', 'separTep'],
   },
   {
     id: 'sincope', sistema: 'cardio', label: 'Síncope', buscar: 'desmayo lipotimia perdida de conocimiento desvanecimiento se ha caido redondo',
@@ -73,7 +73,7 @@ export const cardio: MotivoLocal[] = [
     consejo: ['Perfil benigno: de pie mucho rato, calor, dolor o miedo, con aviso previo y recuperación rápida.', 'Tumbarse con las piernas en alto hasta estar bien; de lado si está embarazada.', 'Levantarse por fases: sentarse, esperar, ponerse de pie.', 'Beber agua y comer algo si estaba en ayunas.', 'Si nota el aviso: tumbarse, cruzar las piernas y apretar puños y muslos.', 'Pedir cita con su médico para ECG, aunque se encuentre bien.'],
     evitar: ['Conducir hasta que le valoren.', 'Levantarse de golpe, calor y ayuno.', 'Quedarse solo las próximas horas.'],
     rellamar: ['Se repite', 'Dolor en el pecho, falta de aire o palpitaciones', 'Dolor de cabeza fuerte o dolor abdominal', 'Heces negras o sangrado'],
-    fuentes: ['esc', 'cg109', 'desmayo'],
+    fuentes: ['esc', 'aha'],
   },
   {
     id: 'palpitaciones', sistema: 'cardio', label: 'Palpitaciones', buscar: 'taquicardia corazon acelerado arritmia fibrilacion latidos',
@@ -95,14 +95,14 @@ export const cardio: MotivoLocal[] = [
     consejo: ['Sentarse, respirar despacio y contar el pulso durante un minuto.', 'Beber agua.', 'Si ya cedieron y está bien: cita con su médico para ECG.', 'Apuntar duración, frecuencia y qué hacía.'],
     evitar: ['Café, bebidas energéticas, tabaco y alcohol.', 'Esfuerzo y conducir mientras las tenga.'],
     rellamar: ['Dolor en el pecho, falta de aire o desmayo', 'Vuelven y no ceden en unos minutos'],
-    fuentes: ['palpitaciones'],
+    fuentes: ['fecArritmias'],
   },
   {
     id: 'tension-alta', sistema: 'cardio', label: 'Tensión alta', buscar: 'hipertension hta crisis hipertensiva subida de tension',
     clave: 'Importan los síntomas, no la cifra. Sin síntomas no hay que bajarla deprisa.',
     foco: ['cardio_arterias', 'cardio_corazon'],
     rojo: ['Dolor torácico o dolor brusco de espalda', 'Falta de aire', 'Déficit neurológico, confusión o convulsión', 'Pérdida de visión', 'Cefalea brusca e intensa'],
-    amarillo: ['180/120 o más con cefalea intensa, visión borrosa o vómitos', 'Embarazo o posparto con 140/90 o más', 'Apenas orina', 'Crisis de palidez, sudor y palpitaciones'],
+    amarillo: ['180/110 o más con cefalea intensa, visión borrosa o vómitos', 'Embarazo o posparto con 140/90 o más', 'Apenas orina', 'Crisis de palidez, sudor y palpitaciones'],
     descartar: [
       ['Ictus / hemorragia cerebral', 'déficit, cefalea, vómitos'],
       ['Edema agudo de pulmón', 'no puede tumbarse'],
@@ -112,10 +112,10 @@ export const cardio: MotivoLocal[] = [
     ],
     preguntas: ['¿Por qué se la ha tomado? ¿Qué nota?', '¿Cifras repetidas tras 5 minutos sentado?', '¿Ha tomado su medicación? ¿Se ha saltado dosis?', '¿Dolor, antiinflamatorios, descongestivos, cocaína?', '¿Embarazo?'],
     riesgo: ['Embarazo o posparto', 'Anticoagulado', 'Insuficiencia renal o cardiaca', 'Ictus previo'],
-    consejo: ['Sentarse tranquilo 5 minutos y repetir dos tomas, con la espalda y el brazo apoyados.', 'Si olvidó su pastilla, tomarla según su pauta, sin doblar dosis.', 'Tratar el dolor o la ansiedad si los hay.', 'Sin síntomas y 180/120 o más: cita con su médico en los próximos días, no más tarde de 7.'],
+    consejo: ['Sentarse tranquilo 5 minutos y repetir dos tomas, con la espalda y el brazo apoyados.', 'Seguir con su pauta habitual, sin doblar dosis si olvidó una toma.', 'Tratar el dolor o la ansiedad si los hay.', 'Sin síntomas y 180/110 o más: cita con su médico en los próximos días, no más tarde de 7.'],
     evitar: ['Tomar pastillas extra o de otra persona.', 'Medirse cada pocos minutos.', 'Sal, alcohol y antiinflamatorios.'],
     rellamar: ['Dolor en el pecho o falta de aire', 'Debilidad, habla rara, confusión', 'Visión borrosa o cefalea muy intensa'],
-    fuentes: ['ng136', 'hta', 'preeclampsia'],
+    fuentes: ['nefroHta', 'segoHta'],
   },
   {
     id: 'pierna-hinchada', sistema: 'cardio', label: 'Pierna hinchada o dolorosa', buscar: 'trombosis tvp flebitis pantorrilla isquemia pierna fria edema',
@@ -136,6 +136,6 @@ export const cardio: MotivoLocal[] = [
     consejo: ['Si es de las dos piernas, sin otros síntomas y de semanas: elevarlas y cita con su médico.', 'Moverse con normalidad y beber líquidos.'],
     evitar: ['Masajear la pantorrilla.', 'Ponerse medias de compresión hasta que le valoren.', 'Calor local.'],
     rellamar: ['Falta de aire o dolor en el pecho', 'La pierna se pone fría, pálida o dormida', 'Fiebre o el rojo se extiende'],
-    fuentes: ['tvp', 'celulitis'],
+    fuentes: ['semiTvp', 'separTep', 'pielBlandas'],
   },
 ];
