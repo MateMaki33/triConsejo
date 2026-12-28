@@ -1,3 +1,4 @@
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 import { catalogoLocal } from './adaptadores/catalogo-local';

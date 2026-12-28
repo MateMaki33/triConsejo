@@ -1,6 +1,6 @@
 export type SistemaId =
   | 'neuro' | 'cardio' | 'respiratorio' | 'digestivo' | 'urogenital'
-  | 'musculo' | 'orl' | 'piel' | 'toxicos' | 'psiquiatrico' | 'general';
+  | 'musculo' | 'orl' | 'piel' | 'psiquiatrico' | 'pediatria' | 'toxicos' | 'agentes' | 'general';
 
 /** Nombres de las mallas de public/cuerpo.glb */
 export type Pieza =
@@ -25,12 +25,12 @@ export interface Sistema {
   id: SistemaId;
   label: string;
   corto: string;
-  color: string;
+  /** Qué incluye, si el nombre no basta. */
+  detalle?: string;
   piezas: Pieza[];
   camara: Camara;
-  /** Punto del cuerpo al que apunta la etiqueta en la vista general [x, y, z] y lado en el que se coloca. */
-  ancla: [number, number, number];
-  lado: 'izq' | 'der';
+  /** Rótulo en el cuerpo entero: punto al que apunta [x, y, z] y lado en el que se coloca. Sin él, sale en «Según el caso». */
+  etiqueta?: { ancla: [number, number, number]; lado: 'izq' | 'der' };
 }
 
 export interface Motivo {
@@ -59,6 +59,9 @@ export interface Motivo {
 }
 
 export interface Fuente {
+  /** Nombre corto, para la ficha. */
   titulo: string;
   url: string;
+  /** Referencia en estilo Vancouver, sin la URL. */
+  cita: string;
 }

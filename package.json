@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "pinia": "^4.1.1",
     "three": "^0.188.0",
     "vue": "^3.5.48"

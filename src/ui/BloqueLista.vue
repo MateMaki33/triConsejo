@@ -10,7 +10,6 @@ defineProps<{ titulo: string; items: string[] }>();
 </script>
 
 <style scoped>
-ul { margin: 0; padding: 0 0 0 1rem; }
-li { padding: 0.14rem 0; line-height: 1.35; }
-li::marker { color: var(--titulo); }
+ul { margin: 0; padding: 0 0 0 1.05rem; }
+li { padding: 0.16rem 0; line-height: 1.35; }
 </style>

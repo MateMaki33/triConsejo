@@ -4,7 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#05101e" />
+    <meta name="theme-color" content="#dce8e5" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Antes de pintar, para que no haya un destello claro de noche
+      try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch {}
+    </script>
     <link rel="icon" href="/favicon.ico" />
     <title>triConsejos · Signos de alarma y consejos</title>
   </head>

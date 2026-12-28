@@ -47,8 +47,8 @@ export const urogenital: MotivoLocal[] = [
     id: 'retencion', sistema: 'urogenital', label: 'No puede orinar', buscar: 'retencion aguda orina globo vesical prostata sonda obstruida anuria',
     clave: 'Retención con debilidad de piernas o anestesia en silla de montar: compresión medular.',
     foco: ['uro_via'], camara: { y: 0.92, alto: 0.4, giro: 24 },
-    rojo: ['Debilidad o adormecimiento de piernas, o de la zona genital y anal', 'Confusión, tiritona o piel moteada', 'Dolor abdominal insoportable'],
-    amarillo: ['Ganas intensas y no sale nada en horas', 'Bulto doloroso bajo el ombligo', 'Sonda que no drena', 'Orina con coágulos', 'Fiebre', 'No orina y no tiene ganas (posible fallo renal o deshidratación)'],
+    rojo: ['Ganas intensas y no sale nada en horas', 'Debilidad o adormecimiento de piernas, o de la zona genital y anal', 'Confusión, tiritona o piel moteada', 'Dolor abdominal insoportable'],
+    amarillo: ['Bulto doloroso bajo el ombligo', 'Sonda que no drena', 'Orina con coágulos', 'Fiebre', 'No orina y no tiene ganas (posible fallo renal o deshidratación)'],
     descartar: [
       ['Cola de caballo', 'dolor lumbar, silla de montar, piernas'],
       ['Obstrucción prostática', 'varón mayor, goteo'],
@@ -61,7 +61,7 @@ export const urogenital: MotivoLocal[] = [
     consejo: ['La retención con dolor se resuelve con sondaje.', 'Probar con el grifo abierto, baño templado y sin prisa.', 'Con sonda: comprobar que no esté doblada y que la bolsa quede por debajo de la vejiga.'],
     evitar: ['Beber más para «forzar».', 'Manipular o retirar la sonda en casa.'],
     rellamar: ['Fiebre o tiritona', 'Debilidad en las piernas', 'Dolor en aumento'],
-    fuentes: ['abdomen', 'espalda'],
+    fuentes: ['retencion', 'abdomen', 'espalda'],
   },
   {
     id: 'dolor-testicular', sistema: 'urogenital', label: 'Dolor testicular', buscar: 'testiculo escroto torsion huevos epididimitis',

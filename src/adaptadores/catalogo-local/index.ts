@@ -9,7 +9,7 @@ export const catalogoLocal: CatalogoConsejos = {
   motivos: MOTIVOS,
   fuentes: FUENTES,
   frecuentes: [
-    'vomitos', 'sincope', 'dolor-abdominal', 'dolor-toracico', 'disnea', 'mareo',
-    'fiebre-adulto', 'fiebre-nino', 'cefalea', 'diarrea', 'caida-anciano', 'ansiedad',
+    'vomitos', 'sincope', 'dolor-abdominal', 'dolor-toracico',
+    'disnea', 'mareo', 'fiebre-adulto', 'caida-anciano',
   ],
 };

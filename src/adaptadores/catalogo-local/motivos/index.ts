@@ -7,6 +7,8 @@ import { musculo } from './musculo';
 import { orl } from './orl';
 import { piel } from './piel';
 import { toxicos } from './toxicos';
+import { agentes } from './agentes';
+import { pediatria } from './pediatria';
 import { psiquiatrico } from './psiquiatrico';
 import { general } from './general';
 
@@ -19,7 +21,9 @@ export const MOTIVOS = [
   ...musculo,
   ...orl,
   ...piel,
+  ...pediatria,
   ...toxicos,
+  ...agentes,
   ...psiquiatrico,
   ...general,
 ];

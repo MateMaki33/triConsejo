@@ -1,23 +1,29 @@
+/* Una sola tinta y un solo acento: el rojo y el ámbar quedan reservados para los signos de alarma y precaución. */
 :root {
-  color-scheme: dark;
-  --fondo: #05101e;
-  --superficie: #0a1a2e;
-  --borde: rgb(45 156 219 / 0.35);
-  --linea: rgb(228 239 248 / 0.1);
-  --texto: #e4eff8;
-  --suave: rgb(228 239 248 / 0.75);
-  --acento: #56ccf2;
-  --titulo: var(--acento);
+  /* Sigue al sistema; el botón de la interfaz lo fija a través del <meta> */
+  color-scheme: light dark;
+  &:has(> head > meta[name='color-scheme'][content='dark']) { color-scheme: dark; }
+  &:has(> head > meta[name='color-scheme'][content='light']) { color-scheme: light; }
+
+  --fondo: light-dark(#dce8e5, #0e2220);
+  --hoja: light-dark(#fbfdfc, #15302d);
+  --texto: light-dark(#12312f, #dfeae7);
+  --suave: light-dark(#4a6562, #a3bbb7);
+  --linea: light-dark(#cbdad6, #2f4e4a);
+  --acento: light-dark(#0b6b62, #86d3c6);
+  --toque: light-dark(#e8f1ef, #1f403c);
+  --rojo: light-dark(#ae1f1a, #9c211c);
+  --ambar: light-dark(#ffdf85, #d3a63c);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--fondo); color: var(--texto); font: 1rem/1.4 system-ui, sans-serif; }
-h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
-h3 { margin: 0 0 0.25rem; font-size: 1rem; color: var(--titulo); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.0625rem/1.45 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; }
+h2 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+h3 { margin: 0 0 0.35rem; font-size: 1.0625rem; font-weight: 700; }
 a { color: var(--acento); }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

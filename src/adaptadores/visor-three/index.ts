@@ -15,7 +15,7 @@ const rad = (grados: number) => (grados * Math.PI) / 180;
 function crearLuces() {
   const principal = new DirectionalLight('#fff3e6', 2.5);
   principal.position.set(-1.4, 1.6, 2);
-  const contraluz = new DirectionalLight('#4fb8ff', 2.6);
+  const contraluz = new DirectionalLight('#e6f4ff', 1.6);
   contraluz.position.set(1.8, 0.8, -2.2);
   return new Group().add(principal, contraluz, principal.target, contraluz.target);
 }
@@ -32,7 +32,7 @@ export const crearVisorThree: CrearVisor = async (canvas, sistemas, eventos) => 
   const { grupo, organos, piel, pielMaterial } = await cargarCuerpo(`${import.meta.env.BASE_URL}cuerpo.glb`, eventos.progreso);
   const luces = crearLuces();
   const escena = new Scene();
-  escena.add(grupo, luces, new AmbientLight('#6f8fb5', 0.55), new HemisphereLight('#d6ecff', '#0a1a2e', 1.1));
+  escena.add(grupo, luces, new AmbientLight('#ffffff', 0.7), new HemisphereLight('#ffffff', '#9fb8b4', 1.2));
 
   // ── Estado ──
   const camara = new PerspectiveCamera(24, 1, 0.05, 30);
@@ -46,6 +46,7 @@ export const crearVisorThree: CrearVisor = async (canvas, sistemas, eventos) => 
   let vista: Vista = { sistema: null, foco: [] };
   let encuadre = CUERPO_ENTERO;
   let resaltado: SistemaId | null = null;
+  let deNoche = false;
 
   // ── Qué se ve ──
   function distanciaPara({ alto }: Camara) {
@@ -86,10 +87,11 @@ export const crearVisorThree: CrearVisor = async (canvas, sistemas, eventos) => 
     const piezas = sistemas.find((s) => s.id === resaltado)?.piezas;
     for (const o of organos) sistema ? iluminarEnSistema(o, sistema.piezas) : iluminarEnGeneral(o, piezas);
 
-    const esPiel = sistema?.id === 'piel';
-    pielMeta.color.set(esPiel ? '#2dd4bf' : '#2d9cdb');
-    pielMeta.contorno = esPiel ? 1.7 : sistema ? 0.6 : 0.9;
-    pielMeta.base = esPiel ? 0.16 : sistema ? 0.018 : 0.035;
+    const esPiel = sistema?.id === 'piel' || vista.foco.includes('piel');
+    if (deNoche) pielMeta.color.set(esPiel ? '#5fd0be' : '#7fb9c4');
+    else pielMeta.color.set(esPiel ? '#0b6b62' : '#3d6f78');
+    pielMeta.contorno = esPiel ? 1 : sistema ? 0.5 : 0.75;
+    pielMeta.base = esPiel ? 0.2 : sistema ? 0.03 : 0.06;
   }
 
   // ── Fotograma ──
@@ -148,7 +150,8 @@ export const crearVisorThree: CrearVisor = async (canvas, sistemas, eventos) => 
   function avisarAnclas() {
     const posiciones: Anclas = {};
     for (const s of sistemas) {
-      punto.set(...s.ancla).project(camara);
+      if (!s.etiqueta) continue;
+      punto.set(...s.etiqueta.ancla).project(camara);
       posiciones[s.id] = { x: ((punto.x + 1) / 2) * marco.clientWidth, y: ((1 - punto.y) / 2) * marco.clientHeight };
     }
     eventos.anclas(posiciones);
@@ -248,5 +251,10 @@ export const crearVisorThree: CrearVisor = async (canvas, sistemas, eventos) => 
       despertar();
     },
     resaltar,
+    iluminar(noche) {
+      deNoche = noche;
+      iluminar();
+      despertar();
+    },
   };
 };

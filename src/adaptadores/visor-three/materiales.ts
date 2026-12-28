@@ -1,4 +1,4 @@
-import { AdditiveBlending, Color, DoubleSide, MeshStandardMaterial, ShaderMaterial } from 'three';
+import { Color, DoubleSide, MeshStandardMaterial, ShaderMaterial } from 'three';
 
 const COLOR: Record<string, string> = {
   neuro_cerebro: '#b9a3f5', neuro_cerebelo: '#8f78e0', neuro_medula: '#d6c8ff', neuro_nervios: '#c4b5fd',
@@ -16,14 +16,13 @@ export function materialOrgano(nombre: string) {
   });
 }
 
-/** Piel de rayos X: solo brilla el contorno, con una banda de luz que recorre el cuerpo. */
+/** Piel de lámina anatómica: solo se tiñe el contorno, con una banda que recorre el cuerpo. */
 export const materialPiel = () => new ShaderMaterial({
   transparent: true,
   premultipliedAlpha: true,
   depthWrite: false,
-  blending: AdditiveBlending,
   uniforms: {
-    color: { value: new Color('#2d9cdb') },
+    color: { value: new Color('#3d6f78') },
     contorno: { value: 0.9 },
     base: { value: 0.035 },
     barrido: { value: -1 },
@@ -43,6 +42,7 @@ export const materialPiel = () => new ShaderMaterial({
     void main() {
       float borde = pow(1. - abs(dot(normalize(vNormal), normalize(vVista))), 2.4);
       float banda = exp(-pow((vAltura - barrido) / .035, 2.));
-      gl_FragColor = vec4(color * (borde * contorno + base + banda * .35), 0.);
+      float tinta = clamp(borde * contorno + base + banda * .12, 0., 1.);
+      gl_FragColor = linearToOutputTexel(vec4(color, 1.)) * tinta;
     }`,
 });

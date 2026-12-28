@@ -1,8 +1,11 @@
 import { defineStore } from 'pinia';
-import { computed, inject, ref } from 'vue';
+import { computed, inject, reactive, ref } from 'vue';
 import { buscarMotivos } from '../dominio/buscar';
 import type { Motivo, SistemaId } from '../dominio/motivo';
 import { CATALOGO } from '../puertos/CatalogoConsejos';
+
+/** Páginas que no son de consulta. Comparten la URL con motivos y sistemas. */
+const PAGINAS = ['bibliografia', 'creditos'] as const;
 
 /** Qué se está consultando. La selección vive en la URL (#vomitos, #neuro): se puede enlazar y volver atrás. */
 export const useConsulta = defineStore('consulta', () => {
@@ -19,9 +22,17 @@ export const useConsulta = defineStore('consulta', () => {
     .sort((a, b) => frecuentes.indexOf(a.id) - frecuentes.indexOf(b.id));
 
   const motivosDe = (id: SistemaId) => motivos.filter((m) => m.sistema === id);
-  const colorDe = (m: Motivo) => sistemas.find((s) => s.id === m.sistema)!.color;
+  const sistemaDe = (m: Motivo) => sistemas.find((s) => s.id === m.sistema)!;
+  /** Apartados desplegados de la ficha: se mantienen al pasar de un motivo a otro. */
+  const abiertos = reactive({ preguntar: false, aconsejar: true, descartar: false, fuentes: false });
+
+  const pagina = computed(() => PAGINAS.find((p) => p === seleccion.value));
+  /** Claves de las fuentes en orden de aparición, como pide Vancouver. */
+  const bibliografia = [...new Set(motivos.flatMap((m) => m.fuentes))];
+  const numeroDe = (fuente: string) => bibliografia.indexOf(fuente) + 1;
 
   function leerUrl() {
+    busqueda.value = '';
     seleccion.value = location.hash.slice(1);
   }
   function abrir(id: string) {
@@ -29,5 +40,5 @@ export const useConsulta = defineStore('consulta', () => {
     location.hash = id;
   }
 
-  return { sistemas, fuentes, masFrecuentes, busqueda, motivo, sistema, resultados, motivosDe, colorDe, leerUrl, abrir };
+  return { sistemas, fuentes, masFrecuentes, busqueda, motivo, sistema, resultados, motivosDe, sistemaDe, abiertos, pagina, bibliografia, numeroDe, leerUrl, abrir };
 });

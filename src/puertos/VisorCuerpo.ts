@@ -22,6 +22,8 @@ export interface EventosVisor {
 export interface VisorCuerpo {
   mostrar(vista: Vista): void;
   resaltar(id: SistemaId | null): void;
+  /** Adapta los colores al fondo claro u oscuro. */
+  iluminar(noche: boolean): void;
 }
 
 export type CrearVisor = (canvas: HTMLCanvasElement, sistemas: Sistema[], eventos: EventosVisor) => Promise<VisorCuerpo>;
