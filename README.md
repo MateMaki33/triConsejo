@@ -1,5 +1,7 @@
 # triConsejos
 
+**[Abrir triConsejos](https://triconsejos.nutruxiq.com/)**
+
 Consulta rápida para quien atiende llamadas sanitarias. Se busca lo que le pasa a la persona (o se toca la zona en un cuerpo 3D) y aparece una ficha con signos de alarma, precauciones, preguntas útiles y consejos.
 
 **No decide, solo informa.** El reparto en rojo y ámbar es orientativo: la decisión es de quien atiende, según su criterio y el protocolo del servicio.
